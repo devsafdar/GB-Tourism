@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* ── Tailwind v4: enable class-based dark mode ────────────────────────────── */
+@variant dark (&:where(.dark, .dark *));
+
+/* ── Smooth theme transitions on every element ───────────────────────────── */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* ── Prevent transition flash on page load ───────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Custom scrollbar (light) ────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+
+/* ── Custom scrollbar (dark) ─────────────────────────────────────────────── */
+.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
