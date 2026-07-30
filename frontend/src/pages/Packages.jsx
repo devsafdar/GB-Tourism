@@ -1,7 +1,3 @@
-/**
- * Packages.jsx — Tour packages listing with full dark / light theme support.
- */
-
 import { useState, useEffect } from "react";
 import {
   FaClock,
@@ -17,18 +13,18 @@ import { useTheme } from "../contexts/ThemeContext";
 
 export default function Packages() {
   const { isDark } = useTheme();
-  const [packages, setPackages]     = useState([]);
+  const [packages, setPackages] = useState([]);
   const [isModalOpen, setModalOpen] = useState(false);
-  const [selectedPkg, setSelected]  = useState(null);
+  const [selectedPkg, setSelected] = useState(null);
 
   // Booking form state
-  const [name, setName]       = useState("");
-  const [email, setEmail]     = useState("");
-  const [phone, setPhone]     = useState("");
-  const [date, setDate]       = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [date, setDate] = useState("");
   const [persons, setPersons] = useState(1);
-  const [bookingOk, setBookingOk]   = useState(false);
-  const [formError, setFormError]   = useState("");
+  const [bookingOk, setBookingOk] = useState(false);
+  const [formError, setFormError] = useState("");
 
   useEffect(() => {
     setPackages(db.getPackages());
@@ -36,11 +32,19 @@ export default function Packages() {
 
   const openModal = (pkg) => {
     setSelected(pkg);
-    setName(""); setEmail(""); setPhone(""); setDate("");
-    setPersons(1); setBookingOk(false); setFormError("");
+    setName("");
+    setEmail("");
+    setPhone("");
+    setDate("");
+    setPersons(1);
+    setBookingOk(false);
+    setFormError("");
     setModalOpen(true);
   };
-  const closeModal = () => { setModalOpen(false); setSelected(null); };
+  const closeModal = () => {
+    setModalOpen(false);
+    setSelected(null);
+  };
 
   const handleBook = (e) => {
     e.preventDefault();
@@ -50,23 +54,27 @@ export default function Packages() {
       return;
     }
     db.saveBooking({
-      package_id:      selectedPkg.id,
-      customer_name:   name.trim(),
-      customer_email:  email.trim(),
-      customer_phone:  phone.trim(),
-      booking_date:    date,
-      persons:         Number(persons),
-      total_price:     (selectedPkg.price || 0) * Number(persons),
-      status:          "Pending",
+      package_id: selectedPkg.id,
+      customer_name: name.trim(),
+      customer_email: email.trim(),
+      customer_phone: phone.trim(),
+      booking_date: date,
+      persons: Number(persons),
+      total_price: (selectedPkg.price || 0) * Number(persons),
+      status: "Pending",
     });
     setBookingOk(true);
   };
 
-  const bg      = isDark ? "bg-slate-950"  : "bg-slate-50";
-  const card    = isDark ? "bg-slate-800 border-slate-700 hover:border-emerald-600" : "bg-white border-slate-200/50";
-  const heading = isDark ? "text-white"    : "text-slate-900";
-  const sub     = isDark ? "text-slate-400": "text-slate-500";
-  const modal   = isDark ? "bg-slate-900 border-slate-700" : "bg-white border-slate-100";
+  const bg = isDark ? "bg-slate-950" : "bg-slate-50";
+  const card = isDark
+    ? "bg-slate-800 border-slate-700 hover:border-emerald-600"
+    : "bg-white border-slate-200/50";
+  const heading = isDark ? "text-white" : "text-slate-900";
+  const sub = isDark ? "text-slate-400" : "text-slate-500";
+  const modal = isDark
+    ? "bg-slate-900 border-slate-700"
+    : "bg-white border-slate-100";
   const inputCls = `w-full border rounded-xl py-2.5 px-3.5 outline-none transition text-xs font-semibold ${
     isDark
       ? "border-slate-600 bg-slate-800 text-white placeholder:text-slate-500 focus:border-emerald-500"
@@ -74,24 +82,24 @@ export default function Packages() {
   }`;
 
   return (
-    <section className={`${bg} min-h-screen pb-16 transition-colors duration-300`}>
-
+    <section
+      className={`${bg} min-h-screen pb-16 transition-colors duration-300`}
+    >
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <div
-        className="relative h-[45vh] md:h-[55vh] bg-cover bg-center flex items-center"
+        className="relative h-[250px] w-full overflow-hidden rounded-3xl bg-cover bg-center flex items-center md:h-[55vh] md:rounded-none"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1600&q=80')",
+            "url('https://www.shutterstock.com/shutterstock/photos/2120980172/display_1500/stock-photo-closeup-image-of-a-young-couple-giving-and-receiving-a-gift-box-to-each-other-2120980172.jpg')",
         }}
       >
         <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-[1px]" />
+
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full text-center text-white">
-          <span className="text-emerald-400 font-bold uppercase tracking-widest text-xs md:text-sm">
-            Unforgettable Journeys
-          </span>
           <h1 className="text-4xl md:text-6xl font-black mt-3 leading-tight drop-shadow-md">
             Tour Packages
           </h1>
+
           <p className="mt-4 max-w-xl mx-auto text-slate-200 text-sm md:text-base leading-relaxed">
             Choose from our pre-planned curated programs or schedule a custom
             itinerary with our expert tour guides.
@@ -102,13 +110,12 @@ export default function Packages() {
       {/* ── Package Grid ─────────────────────────────────────────────────── */}
       <div className="max-w-7xl mx-auto px-6 py-20">
         <div className="text-center mb-16">
-          <span className="text-emerald-500 font-bold uppercase tracking-widest text-xs">
-            Curated Expeditions
-          </span>
           <h2 className={`text-3xl md:text-4xl font-extrabold mt-2 ${heading}`}>
             Explore Our Travel Packages
           </h2>
-          <p className={`mt-3 max-w-2xl mx-auto text-sm leading-relaxed ${sub}`}>
+          <p
+            className={`mt-3 max-w-2xl mx-auto text-sm leading-relaxed ${sub}`}
+          >
             Every package includes accommodations, professional guidance,
             transportation, and entry fees.
           </p>
@@ -150,14 +157,20 @@ export default function Packages() {
                 {/* Details */}
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div className="space-y-3">
-                    <div className={`flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider ${sub}`}>
+                    <div
+                      className={`flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider ${sub}`}
+                    >
                       <FaMapMarkerAlt className="text-emerald-500" />
                       {pkg.destination_name}
                     </div>
-                    <h3 className={`text-lg font-black group-hover:text-emerald-500 transition-colors ${heading}`}>
+                    <h3
+                      className={`text-lg font-black group-hover:text-emerald-500 transition-colors ${heading}`}
+                    >
                       {pkg.name}
                     </h3>
-                    <p className={`text-xs leading-relaxed line-clamp-3 ${sub}`}>
+                    <p
+                      className={`text-xs leading-relaxed line-clamp-3 ${sub}`}
+                    >
                       {pkg.description}
                     </p>
                     {pkg.activities && (
@@ -202,7 +215,9 @@ export default function Packages() {
             {/* Modal header */}
             <div
               className={`px-6 py-5 border-b flex justify-between items-center ${
-                isDark ? "border-slate-700 bg-slate-800/60" : "border-slate-100 bg-slate-50/50"
+                isDark
+                  ? "border-slate-700 bg-slate-800/60"
+                  : "border-slate-100 bg-slate-50/50"
               }`}
             >
               <div>
@@ -236,10 +251,12 @@ export default function Packages() {
                 <h4 className={`text-lg font-bold ${heading}`}>
                   Booking Request Placed!
                 </h4>
-                <p className={`text-xs leading-relaxed max-w-xs mx-auto ${sub}`}>
+                <p
+                  className={`text-xs leading-relaxed max-w-xs mx-auto ${sub}`}
+                >
                   Thank you for booking with GB Tourism. Your request is
-                  registered as <strong>Pending</strong>. Our agent will
-                  contact you shortly.
+                  registered as <strong>Pending</strong>. Our agent will contact
+                  you shortly.
                 </p>
                 <button
                   onClick={closeModal}
@@ -257,53 +274,96 @@ export default function Packages() {
                 )}
 
                 <div>
-                  <label className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 ${sub}`}>
+                  <label
+                    className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 ${sub}`}
+                  >
                     Full Name *
                   </label>
-                  <input type="text" placeholder="Your name" value={name}
-                    onChange={(e) => setName(e.target.value)} className={inputCls} required />
+                  <input
+                    type="text"
+                    placeholder="Your name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className={inputCls}
+                    required
+                  />
                 </div>
 
                 <div>
-                  <label className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 ${sub}`}>
+                  <label
+                    className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 ${sub}`}
+                  >
                     Email Address *
                   </label>
-                  <input type="email" placeholder="name@domain.com" value={email}
-                    onChange={(e) => setEmail(e.target.value)} className={inputCls} required />
+                  <input
+                    type="email"
+                    placeholder="name@domain.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={inputCls}
+                    required
+                  />
                 </div>
 
                 <div>
-                  <label className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 ${sub}`}>
+                  <label
+                    className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 ${sub}`}
+                  >
                     Phone Number *
                   </label>
-                  <input type="tel" placeholder="+92 300 1234567" value={phone}
-                    onChange={(e) => setPhone(e.target.value)} className={inputCls} required />
+                  <input
+                    type="tel"
+                    placeholder="+92 300 1234567"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className={inputCls}
+                    required
+                  />
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1 ${sub}`}>
+                    <label
+                      className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1 ${sub}`}
+                    >
                       <FaCalendarAlt size={10} /> Travel Date *
                     </label>
-                    <input type="date" value={date} min={new Date().toISOString().split("T")[0]}
-                      onChange={(e) => setDate(e.target.value)} className={inputCls} required />
+                    <input
+                      type="date"
+                      value={date}
+                      min={new Date().toISOString().split("T")[0]}
+                      onChange={(e) => setDate(e.target.value)}
+                      className={inputCls}
+                      required
+                    />
                   </div>
                   <div>
-                    <label className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1 ${sub}`}>
+                    <label
+                      className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1 ${sub}`}
+                    >
                       <FaUsers size={10} /> Travelers *
                     </label>
-                    <input type="number" value={persons} min="1"
-                      onChange={(e) => setPersons(Math.max(1, Number(e.target.value)))}
-                      className={inputCls} required />
+                    <input
+                      type="number"
+                      value={persons}
+                      min="1"
+                      onChange={(e) =>
+                        setPersons(Math.max(1, Number(e.target.value)))
+                      }
+                      className={inputCls}
+                      required
+                    />
                   </div>
                 </div>
 
                 {selectedPkg && (
-                  <div className={`p-4 rounded-2xl flex justify-between items-center text-xs border ${
-                    isDark
-                      ? "bg-emerald-900/20 border-emerald-800 text-emerald-300"
-                      : "bg-emerald-50/50 border-emerald-100 text-emerald-700"
-                  }`}>
+                  <div
+                    className={`p-4 rounded-2xl flex justify-between items-center text-xs border ${
+                      isDark
+                        ? "bg-emerald-900/20 border-emerald-800 text-emerald-300"
+                        : "bg-emerald-50/50 border-emerald-100 text-emerald-700"
+                    }`}
+                  >
                     <span className="font-bold">Total Est. Cost:</span>
                     <span className="font-extrabold text-base">
                       ${(selectedPkg.price * persons).toLocaleString()}
@@ -311,17 +371,24 @@ export default function Packages() {
                   </div>
                 )}
 
-                <div className={`pt-4 border-t flex justify-end gap-3 ${isDark ? "border-slate-700" : "border-slate-100"}`}>
-                  <button type="button" onClick={closeModal}
+                <div
+                  className={`pt-4 border-t flex justify-end gap-3 ${isDark ? "border-slate-700" : "border-slate-100"}`}
+                >
+                  <button
+                    type="button"
+                    onClick={closeModal}
                     className={`px-4 py-2 rounded-xl border text-xs font-bold cursor-pointer transition ${
                       isDark
                         ? "border-slate-600 text-slate-300 hover:bg-slate-700"
                         : "border-slate-200 text-slate-600 hover:bg-slate-50"
-                    }`}>
+                    }`}
+                  >
                     Cancel
                   </button>
-                  <button type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-lg cursor-pointer transition">
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-lg cursor-pointer transition"
+                  >
                     Confirm Booking
                   </button>
                 </div>

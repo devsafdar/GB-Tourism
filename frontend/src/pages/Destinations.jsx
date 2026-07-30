@@ -29,20 +29,19 @@ export default function Destinations() {
     >
       {/* ── Hero Banner ────────────────────────────────────────────────────── */}
       <div
-        className="relative h-[45vh] md:h-[55vh] bg-cover bg-center flex items-center"
+        className="relative  h-[250px] w-full overflow-hidden rounded-3xl bg-cover bg-center flex items-center md:mt-0 md:h-[55vh] md:rounded-none"
         style={{
           backgroundImage:
-            "url('https://lh3.googleusercontent.com/gps-cs-s/AHRPTWk_GvpjfrixgZe3gQfIePSiiGTyBzqfTsrHMEFo0vdwFV_ESe1NnnBXTM66pKAfrd3WO43Wxyp4-GpiI0DOBMd9XDBV8BWcFunWOFLhE0mP7XqcCzedtqAHq9r7mxgUcC4KO4C39w=s1360-w1360-h1020-rw')",
+            "url('https://northbackend.northonwheels.com/storage/uploads/image_5659.webp')",
         }}
       >
         <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-[1px]" />
+
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full text-center text-white">
-          <span className="text-emerald-400 font-bold uppercase tracking-widest text-xs md:text-sm">
-            Gateway to Paradise
-          </span>
           <h1 className="text-4xl md:text-6xl font-black mt-3 leading-tight drop-shadow-md">
             Explore Destinations
           </h1>
+
           <p className="mt-4 max-w-xl mx-auto text-slate-200 text-sm md:text-base leading-relaxed">
             Discover breathtaking valleys, cold deserts, crystal-clear lakes,
             majestic mountains, and unforgettable adventures across
@@ -54,9 +53,6 @@ export default function Destinations() {
       {/* ── Cards ──────────────────────────────────────────────────────────── */}
       <div className="max-w-7xl mx-auto px-6 py-20">
         <div className="text-center mb-16">
-          <span className="text-emerald-500 font-bold uppercase tracking-widest text-xs">
-            Handpicked Valley Gems
-          </span>
           <h2 className={`text-3xl md:text-4xl font-extrabold mt-2 ${heading}`}>
             Popular Destinations
           </h2>
@@ -88,7 +84,7 @@ export default function Destinations() {
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     onError={(e) => {
                       e.target.src =
-                        "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWk_GvpjfrixgZe3gQfIePSiiGTyBzqfTsrHMEFo0vdwFV_ESe1NnnBXTM66pKAfrd3WO43Wxyp4-GpiI0DOBMd9XDBV8BWcFunWOFLhE0mP7XqcCzedtqAHq9r7mxgUcC4KO4C39w=s1360-w1360-h1020-rw";
+                        "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWmFAgDVfzqt3vEvZMbPLwgmoqGjjuKFiIXvOcEPjmQQWbtEpa9gnz7niKix_sjnEj2S15NzxwGbtCktnEfBIVYG-aX7imjwZ1cma2CcoV5PWOKHWJ8SeO_Yhe0rXS0AqtQE83z3=s1360-w1360-h1020-rw";
                     }}
                   />
                   <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-md text-white text-[10px] font-black tracking-widest uppercase py-1 px-3.5 rounded-full border border-white/10 flex items-center gap-1">

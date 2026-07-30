@@ -1,22 +1,3 @@
-/**
- * Bookings.jsx
- * ─────────────────────────────────────────────────────────────────────────────
- * Full-featured public booking page for GB Tourism.
- *
- * Features
- * ─────────
- * • Fetches live packages & destinations from Laravel API on mount
- *   (falls back to localStorage data if API is unreachable)
- * • 9-field booking form with inline validation
- * • Axios POST to /api/bookings
- * • Loading spinner on submit button
- * • Animated success banner + form reset on success
- * • Animated error banner on API failure
- * • Full dark-mode support via ThemeContext
- * • Fully responsive: mobile → tablet → laptop → desktop
- * ─────────────────────────────────────────────────────────────────────────────
- */
-
 import { useState, useEffect } from "react";
 import {
   FaUser,
@@ -86,19 +67,21 @@ const inputBase =
   "focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 ";
 
 const inputNormal = inputBase + "border-slate-200 dark:border-slate-600 ";
-const inputError  = inputBase + "border-red-400 dark:border-red-500 bg-red-50 dark:bg-red-900/10 ";
+const inputError =
+  inputBase +
+  "border-red-400 dark:border-red-500 bg-red-50 dark:bg-red-900/10 ";
 
 // ─── Component ────────────────────────────────────────────────────────────────
 export default function Bookings() {
   const { isDark } = useTheme();
 
-  const [form, setForm]           = useState(INITIAL_FORM);
-  const [errors, setErrors]       = useState(INITIAL_ERRORS);
-  const [packages, setPackages]   = useState([]);
-  const [destinations, setDest]   = useState([]);
-  const [loading, setLoading]     = useState(false);
-  const [success, setSuccess]     = useState(false);
-  const [apiError, setApiError]   = useState("");
+  const [form, setForm] = useState(INITIAL_FORM);
+  const [errors, setErrors] = useState(INITIAL_ERRORS);
+  const [packages, setPackages] = useState([]);
+  const [destinations, setDest] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [apiError, setApiError] = useState("");
   const [dataLoading, setDataLoading] = useState(true);
 
   // ── Fetch packages + destinations on mount ──────────────────────────────
@@ -235,7 +218,7 @@ export default function Bookings() {
         setApiError("Please fix the highlighted fields and try again.");
       } else {
         setApiError(
-          err.displayMessage || "Something went wrong. Please try again."
+          err.displayMessage || "Something went wrong. Please try again.",
         );
       }
     } finally {
@@ -252,39 +235,41 @@ export default function Bookings() {
     >
       {/* ── Hero Banner ─────────────────────────────────────────────────── */}
       <div
-        className="relative h-[42vh] md:h-[52vh] bg-cover bg-center flex items-center"
+        className="relative h-[250px] w-full overflow-hidden rounded-3xl bg-cover bg-center flex items-center md:h-[52vh] md:rounded-none"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1800&q=80')",
+            "url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')",
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
+
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full text-center text-white">
-          <span className="inline-block bg-blue-600/80 text-white text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
-            Plan Your Adventure
-          </span>
-          <h1 className="text-4xl md:text-6xl font-black leading-tight drop-shadow-lg">
+          {/* <span className="inline-block bg-blue-600/80 text-white text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+      Plan Your Adventure
+    </span> */}
+
+          <h2 className="text-4xl md:text-6xl font-black leading-tight drop-shadow-lg">
             Book Your Tour
-          </h1>
+          </h2>
+
           <p className="mt-4 max-w-xl mx-auto text-slate-200 text-sm md:text-base leading-relaxed">
-            Fill in the form below and our team will confirm your booking
-            within 24 hours. Experience the magic of Gilgit Baltistan.
+            Fill in the form below and our team will confirm your booking within
+            24 hours. Experience the magic of Gilgit Baltistan.
           </p>
         </div>
       </div>
 
       {/* ── Page Body ───────────────────────────────────────────────────── */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14">
-
         {/* Section heading */}
         <div className="text-center mb-10">
-          <span
+          {/* <span
             className={`text-xs font-bold uppercase tracking-widest ${
               isDark ? "text-blue-400" : "text-blue-600"
             }`}
           >
             Secure Your Spot
-          </span>
+          </span> */}
           <h2
             className={`mt-2 text-3xl md:text-4xl font-extrabold ${
               isDark ? "text-white" : "text-slate-900"
@@ -297,8 +282,8 @@ export default function Bookings() {
               isDark ? "text-slate-400" : "text-slate-500"
             }`}
           >
-            Complete all required fields. Our travel experts will contact you
-            to finalize your itinerary.
+            Complete all required fields. Our travel experts will contact you to
+            finalize your itinerary.
           </p>
           <div className="w-16 h-1 bg-blue-600 mx-auto mt-4 rounded-full" />
         </div>
@@ -313,9 +298,9 @@ export default function Bookings() {
               </h3>
               <p className="text-xs text-emerald-700 dark:text-emerald-400 mt-1 leading-relaxed">
                 Thank you for choosing GB Tourism. Your booking is registered
-                with a <strong>Pending</strong> status. Our team will reach
-                out within 24 hours to confirm your tour slot and provide
-                payment details.
+                with a <strong>Pending</strong> status. Our team will reach out
+                within 24 hours to confirm your tour slot and provide payment
+                details.
               </p>
             </div>
           </div>
@@ -376,7 +361,6 @@ export default function Bookings() {
           {/* Form body */}
           <form onSubmit={handleSubmit} noValidate className="p-6 md:p-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
               {/* ── Full Name ─────────────────────────────────────────── */}
               <Field
                 label="Full Name"
@@ -444,7 +428,9 @@ export default function Bookings() {
                   min="1"
                   max="100"
                   placeholder="e.g. 4"
-                  className={errors.number_of_persons ? inputError : inputNormal}
+                  className={
+                    errors.number_of_persons ? inputError : inputNormal
+                  }
                 />
               </Field>
 
@@ -499,7 +485,9 @@ export default function Bookings() {
                   className={`${errors.package_id ? inputError : inputNormal} cursor-pointer`}
                 >
                   <option value="">
-                    {dataLoading ? "Loading packages…" : "-- Choose a Package --"}
+                    {dataLoading
+                      ? "Loading packages…"
+                      : "-- Choose a Package --"}
                   </option>
                   {packages.map((pkg) => (
                     <option key={pkg.id} value={pkg.id}>
@@ -525,7 +513,9 @@ export default function Bookings() {
                   className={`${errors.destination_id ? inputError : inputNormal} cursor-pointer`}
                 >
                   <option value="">
-                    {dataLoading ? "Loading destinations…" : "-- Choose a Destination --"}
+                    {dataLoading
+                      ? "Loading destinations…"
+                      : "-- Choose a Destination --"}
                   </option>
                   {destinations.map((dest) => (
                     <option key={dest.id} value={dest.id}>
@@ -535,7 +525,6 @@ export default function Bookings() {
                   ))}
                 </select>
               </Field>
-
             </div>
 
             {/* ── Additional Notes (full width) ─────────────────────────── */}
@@ -567,8 +556,8 @@ export default function Bookings() {
             >
               <FaCheckCircle className="shrink-0 mt-0.5 text-blue-500" />
               <span>
-                By submitting this form, you agree that our team may contact
-                you via phone or email to confirm your booking.  Your data is
+                By submitting this form, you agree that our team may contact you
+                via phone or email to confirm your booking. Your data is
                 securely handled and never shared with third parties.
               </span>
             </div>

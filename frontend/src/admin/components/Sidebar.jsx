@@ -1,12 +1,3 @@
-/**
- * Sidebar.jsx
- * Responsive admin sidebar.
- *
- * Mobile  (<lg) → fixed drawer, slides in from left, overlays content.
- *                 Controlled by `open` / `onClose` props from AdminLayout.
- * Desktop (≥lg) → always visible, static, 256 px wide.
- */
-
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   FaTachometerAlt,
@@ -44,14 +35,23 @@ const Sidebar = ({ open, onClose }) => {
     }`;
 
   return (
+    // <aside
+    //   className={`
+    //     fixed top-0 left-0 z-40 h-full w-64
+    //     bg-slate-950 text-slate-100 flex flex-col border-r border-slate-900
+    //     transform transition-transform duration-300 ease-in-out
+    //     ${open ? "translate-x-0" : "-translate-x-full"}
+    //     lg:static lg:translate-x-0 lg:z-auto lg:h-auto lg:min-h-screen
+    //   `}
+    // >
     <aside
       className={`
-        fixed top-0 left-0 z-40 h-full w-64
-        bg-slate-950 text-slate-100 flex flex-col border-r border-slate-900
-        transform transition-transform duration-300 ease-in-out
-        ${open ? "translate-x-0" : "-translate-x-full"}
-        lg:static lg:translate-x-0 lg:z-auto lg:h-auto lg:min-h-screen
-      `}
+    fixed top-0 left-0 z-40 h-screen w-64
+    bg-slate-950 text-slate-100 flex flex-col border-r border-slate-900
+    transform transition-transform duration-300 ease-in-out
+    ${open ? "translate-x-0" : "-translate-x-full"}
+    lg:translate-x-0
+  `}
     >
       {/* ── Brand Header ──────────────────────────────────────────────────── */}
       <div className="flex items-center justify-between gap-3 px-6 py-7 border-b border-slate-900">
@@ -82,22 +82,47 @@ const Sidebar = ({ open, onClose }) => {
       {/* ── Navigation ────────────────────────────────────────────────────── */}
       <nav className="flex-1 py-6 flex flex-col justify-between overflow-y-auto">
         <div className="space-y-1">
-          <NavLink to="/dashboard"              end className={navLinkClass} onClick={handleNavClick}>
+          <NavLink
+            to="/dashboard"
+            end
+            className={navLinkClass}
+            onClick={handleNavClick}
+          >
             <FaTachometerAlt size={16} /> Dashboard
           </NavLink>
-          <NavLink to="/dashboard/destinations"     className={navLinkClass} onClick={handleNavClick}>
+          <NavLink
+            to="/dashboard/destinations"
+            className={navLinkClass}
+            onClick={handleNavClick}
+          >
             <FaMapMarkedAlt size={16} /> Destinations
           </NavLink>
-          <NavLink to="/dashboard/packages"         className={navLinkClass} onClick={handleNavClick}>
+          <NavLink
+            to="/dashboard/packages"
+            className={navLinkClass}
+            onClick={handleNavClick}
+          >
             <FaBoxOpen size={16} /> Packages
           </NavLink>
-          <NavLink to="/dashboard/bookings"         className={navLinkClass} onClick={handleNavClick}>
+          <NavLink
+            to="/dashboard/bookings"
+            className={navLinkClass}
+            onClick={handleNavClick}
+          >
             <FaClipboardList size={16} /> Bookings
           </NavLink>
-          <NavLink to="/dashboard/messages"         className={navLinkClass} onClick={handleNavClick}>
+          <NavLink
+            to="/dashboard/messages"
+            className={navLinkClass}
+            onClick={handleNavClick}
+          >
             <FaEnvelope size={16} /> Messages
           </NavLink>
-          <NavLink to="/dashboard/settings"         className={navLinkClass} onClick={handleNavClick}>
+          <NavLink
+            to="/dashboard/settings"
+            className={navLinkClass}
+            onClick={handleNavClick}
+          >
             <FaCog size={16} /> Settings
           </NavLink>
         </div>

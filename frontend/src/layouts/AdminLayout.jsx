@@ -1,26 +1,13 @@
-/**
- * AdminLayout.jsx
- * Responsive shell for the admin panel.
- *
- * Breakpoints:
- *   Mobile  (<lg)  → sidebar is a slide-in drawer toggled by hamburger in Topbar
- *   Desktop (≥lg)  → sidebar is always visible on the left
- *
- * The `sidebarOpen` state lives here and is passed as props so both
- * Topbar (toggle button) and Sidebar (close-on-link-click) can control it.
- */
-
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "../admin/components/Sidebar";
-import Topbar  from "../admin/components/Topbar";
+import Topbar from "../admin/components/Topbar";
 
 const AdminLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <div className="flex min-h-screen bg-slate-100">
-
       {/* ── Mobile backdrop ──────────────────────────────────────────────── */}
       {sidebarOpen && (
         <div
@@ -30,14 +17,11 @@ const AdminLayout = () => {
       )}
 
       {/* ── Sidebar ──────────────────────────────────────────────────────── */}
-      <Sidebar
-        open={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-      />
+      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* ── Main area ────────────────────────────────────────────────────── */}
-      <div className="flex flex-1 flex-col min-w-0">
-
+      {/* <div className="flex flex-1 flex-col min-w-0"> */}
+      <div className="flex flex-1 flex-col min-w-0 lg:ml-64">
         {/* Topbar */}
         <Topbar onMenuClick={() => setSidebarOpen((o) => !o)} />
 
