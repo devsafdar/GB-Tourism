@@ -35,15 +35,6 @@ const Sidebar = ({ open, onClose }) => {
     }`;
 
   return (
-    // <aside
-    //   className={`
-    //     fixed top-0 left-0 z-40 h-full w-64
-    //     bg-slate-950 text-slate-100 flex flex-col border-r border-slate-900
-    //     transform transition-transform duration-300 ease-in-out
-    //     ${open ? "translate-x-0" : "-translate-x-full"}
-    //     lg:static lg:translate-x-0 lg:z-auto lg:h-auto lg:min-h-screen
-    //   `}
-    // >
     <aside
       className={`
     fixed top-0 left-0 z-40 h-screen w-64

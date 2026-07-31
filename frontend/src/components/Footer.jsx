@@ -74,11 +74,11 @@ export default function Footer() {
                   color: "hover:bg-blue-700",
                   link: "https://www.linkedin.com/feed/",
                 },
-                {
-                  icon: <FaWhatsapp />,
-                  color: "hover:bg-green-600",
-                  link: "#",
-                },
+                // {
+                //   icon: <FaWhatsapp />,
+                //   color: "hover:bg-green-600",
+                //   link: "#",
+                // },
               ].map((item, index) => (
                 <a
                   key={index}
@@ -163,32 +163,6 @@ export default function Footer() {
               </div>
             </div>
           </div>
-
-          {/* Newsletter */}
-          {/* <div>
-            <h3 className="text-xl font-bold mb-6">Newsletter</h3>
-
-            <p className="mb-5">
-              Subscribe to receive our latest travel offers and destination
-              updates.
-            </p>
-
-            <div className="space-y-4">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className={`w-full rounded-xl px-4 py-3 outline-none border transition ${
-                  isDark
-                    ? "bg-slate-900 border-slate-700 focus:border-cyan-500"
-                    : "bg-white border-gray-300 focus:border-cyan-500"
-                }`}
-              />
-
-              <button className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:scale-105 transition duration-300 shadow-lg">
-                Subscribe
-              </button>
-            </div>
-          </div> */}
         </div>
 
         {/* Divider */}
@@ -204,7 +178,7 @@ export default function Footer() {
             © {new Date().getFullYear()} GB Tourism. All Rights Reserved.
           </p>
 
-          <div className="flex gap-6 text-sm">
+          {/* <div className="flex gap-6 text-sm">
             <Link to="/privacy" className="hover:text-cyan-500">
               Privacy Policy
             </Link>
@@ -216,7 +190,7 @@ export default function Footer() {
             <Link to="/faq" className="hover:text-cyan-500">
               FAQ
             </Link>
-          </div>
+          </div> */}
         </div>
       </div>
 
