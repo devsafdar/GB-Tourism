@@ -74,7 +74,7 @@ function Navbar() {
                 isDark ? "text-white" : "text-slate-900"
               }`}
             >
-              GB Tourism
+              SHARAZI TRAVELLER
             </h1>
             <p
               className={`text-xs font-medium tracking-wide transition-colors duration-300 ${
